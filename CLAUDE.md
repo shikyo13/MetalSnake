@@ -20,18 +20,8 @@ docker-compose down
 
 ### Deployment
 The production server (10.10.1.66) has a self-hosted GitHub Actions runner configured.
-Deployment happens automatically when pushing to the main branch:
-
-```bash
-# Just push to main - deployment is automatic
-git push origin main
-
-# The workflow on prod server will:
-# 1. Pull latest code
-# 2. Rebuild Docker container
-# 3. Restart the service
-# 4. Verify deployment
-```
+When the deploy workflow is enabled in GitHub Actions, it runs on every push to `main`: the runner on the production server pulls the latest code, rebuilds the Docker container, restarts the service and verifies the deployment.
+Changes reach `main` through a reviewed pull request from a task branch.
 
 Production details:
 - URL: Served through Cloudflare tunnel on port 8085
